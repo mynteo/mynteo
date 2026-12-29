@@ -1,7 +1,11 @@
 ---
 import "../styles/global.css";
 
-const { title = "" } = Astro.props;
+const { title = "", description } = Astro.props;
+
+const pageTitle = `mynteo${title ? ` | ${title}` : ""}`;
+const pageThumb = new URL("thumbnail.png", Astro.site ?? Astro.url);
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
@@ -20,19 +24,19 @@ const { title = "" } = Astro.props;
       media="(prefers-color-scheme: dark)"
     />
     <meta name="author" content="mynteo" />
-    <meta name="description" content="Software and design studio" />
+    <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <meta property="og:url" content="https://mynteo.com" />
-    <meta property="og:title" content="mynteo" />
-    <meta property="og:description" content="Software and design studio" />
-    <meta property="og:image" content="/thumbnail.png" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={pageThumb} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/png" href="/favicon-196.png" sizes="196x196" />
     <link rel="icon" type="image/png" href="/favicon-128.png" sizes="128x128" />
     <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
     <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon-16.png" sizes="16x16" />
-    <title>mynteo{title ? ` | ${title}` : ""}</title>
+    <title>{pageTitle}</title>
   </head>
   <body class="mx-auto max-w-3xl px-8 py-4">
     <main class="flex flex-col gap-16 pt-32">

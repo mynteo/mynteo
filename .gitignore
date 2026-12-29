@@ -13,7 +13,10 @@ dist/
 # IDEs and editors
 .idea/
 .vscode/
-.zed/
+
+# AI agents
+.claude/
+.junie/
 
 # System Files
 .DS_Store

@@ -1,11 +1,11 @@
 ---
 import Header from "../components/header.astro";
 import Layout from "../layouts/layout.astro";
+
+const title = "404";
+const description = "Congratulations! You've reached the end of the internet.";
 ---
 
-<Layout title="404">
-  <Header
-    title="404"
-    description="Congratulations! You've reached the end of the internet."
-  />
+<Layout title={title} description={description}>
+  <Header title={title} description={description} />
 </Layout>
